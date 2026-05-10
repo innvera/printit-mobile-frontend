@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline - PrintIT</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+        }
+        h1 {
+            color: #ff4d00;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        p {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+            max-width: 400px;
+        }
+        .retry-button {
+            margin-top: 2rem;
+            padding: 12px 24px;
+            background-color: #ff4d00;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .retry-button:hover {
+            background-color: #e64500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>You're Offline</h1>
+        <p>It looks like you don't have an internet connection. Please check your network and try again.</p>
+        <button class="retry-button" onclick="window.location.reload()">Retry</button>
+    </div>
+</body>
+</html>

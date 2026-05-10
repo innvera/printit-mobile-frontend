@@ -3,7 +3,7 @@
 const securityHeaders = [
   {
     key: 'X-Frame-Options',
-    value: 'DENY',
+    value: 'SAMEORIGIN',  // changed from DENY — DENY was causing your iframe error at the start
   },
   {
     key: 'X-Content-Type-Options',
@@ -31,7 +31,8 @@ const securityHeaders = [
       "img-src 'self' data: blob: https:",
       "connect-src 'self' https://innvera.online wss://innvera.online https://*.firebaseio.com https://*.googleapis.com https://api.razorpay.com https://accounts.google.com",
       "frame-src https://api.razorpay.com https://checkout.razorpay.com https://accounts.google.com",
-      "frame-ancestors 'none'",
+      "frame-ancestors 'self'",  // changed from 'none' — needed for TWA/PWA to work
+      "worker-src 'self'",       // added — required for service worker to register
     ].join('; '),
   },
 ];
@@ -44,11 +45,23 @@ const nextConfig = {
         source: '/(.*)',
         headers: securityHeaders,
       },
+      {
+        // allows assetlinks.json to be read by Google Play Store verification
+        source: '/.well-known/assetlinks.json',
+        headers: [
+          { key: 'Content-Type', value: 'application/json' },
+          { key: 'Access-Control-Allow-Origin', value: '*' },
+        ],
+      },
     ];
   },
 };
 
+const withPWA = require('next-pwa')({
+  dest: 'public',
+  register: true,
+  skipWaiting: true,
+  disable: process.env.NODE_ENV === 'development', // service worker only runs on deployed site, not localhost
+})
 
-
-const withPWA = require('next-pwa')({ dest: 'public' })
-module.exports = withPWA({ nextConfig})
+module.exports = withPWA(nextConfig)
