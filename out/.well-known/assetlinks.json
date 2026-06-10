@@ -1,8 +1,14 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "online.innvera.app.twa",
-        "sha256_cert_fingerprints": ["72:46:D8:A9:AB:6F:92:E7:0A:9E:A2:EC:52:5E:28:16:19:1C:4E:68:A0:69:66:49:87:D4:23:A9:11:35:2D:E1"]
-      }
-    }]
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "online.innvera.app",
+      "sha256_cert_fingerprints": [
+        "1F:A4:B0:9A:BB:35:4C:09:CF:9B:06:AA:94:BE:60:7F:A5:00:F3:CE:1F:9D:E9:89:F4:3C:8D:03:51:BC:FC:71"
+      ]
+    }
+  }
+]
